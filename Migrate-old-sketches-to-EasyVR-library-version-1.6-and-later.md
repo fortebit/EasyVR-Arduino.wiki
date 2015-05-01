@@ -3,7 +3,7 @@ The latest version of the EasyVR library for Arduino, beginning from v1.6, has i
 Here are the basic steps:
 
 1) Locate the library import section near the beginning of your sketch, that is similar to:
-```
+```Arduino
 #if defined(ARDUINO) && ARDUINO >= 100
   #include "Arduino.h"
   #include "Platform.h"
@@ -27,7 +27,7 @@ EasyVR easyvr(port);
 EasyVRBridge bridge;
 ```
 And replace it with the new code:
-```
+```Arduino
 #include "Arduino.h"
 #if !defined(SERIAL_PORT_MONITOR)
   #error "Arduino version not supported. Please update your IDE to the latest version."
@@ -51,7 +51,7 @@ EasyVR easyvr(port);
 Please note that the `EasyVRBridge` class has been removed and merged with `EasyVR`.
 
 2) Go to the sketch `setup()` function and look for the bridge mode detection and activation code, similar to:
-```
+```Arduino
 #ifndef CDC_ENABLED
   // bridge mode?
   if (bridge.check())
@@ -74,7 +74,7 @@ Please note that the `EasyVRBridge` class has been removed and merged with `Easy
   port.begin(9600);
 ```
 And replace it with the new code:
-```
+```Arduino
   // setup PC serial port
   pcSerial.begin(9600);
  
